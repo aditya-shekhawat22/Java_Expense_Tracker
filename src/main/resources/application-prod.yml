@@ -1,0 +1,21 @@
+# PRODUCTION PROFILE (Simple Version)
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/expense_prod
+    username: postgres
+    password: postgres
+    driverClassName: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update  # Abhi ke liye update use karo (tables banayega)
+    show-sql: true  # Logs dekhne ke liye
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    root: INFO
+    com.tracker: INFO
+    org.hibernate.SQL: DEBUG

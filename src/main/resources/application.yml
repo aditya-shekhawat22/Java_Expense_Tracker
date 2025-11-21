@@ -1,0 +1,25 @@
+# COMMON CONFIGURATION (Shared across all profiles)
+spring:
+  application:
+    name: expense-tracker
+
+  # Default to dev profile if none specified (safer for development)
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  # Common JPA settings
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+# Common server configuration
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+# Common logging (can be overridden by profiles)
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

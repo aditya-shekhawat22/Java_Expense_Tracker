@@ -1,0 +1,25 @@
+# DEVELOPMENT PROFILE
+# This file is ONLY used when --spring.profiles.active=dev
+spring:
+  # Configuration for the LOCAL PostgreSQL database
+  datasource:
+    url: jdbc:postgresql://localhost:5432/expense_dev
+    username: AdminDB
+    password: Admin
+    driverClassName: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically update the DB schema (Convenient for Dev)
+    show-sql: true # Show the SQL queries in the console
+    properties:
+      hibernate:
+        format_sql: true # Make the SQL human-readable
+
+# Set logging to DEBUG for more details during development (Verbose logging)
+logging:
+  level:
+    root: INFO
+    com.tracker: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
